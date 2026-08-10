@@ -14,6 +14,12 @@
 
 “我的评论”只代表维护者本人的使用体验。你可以提出建议，但最终是否采用以及如何表述由维护者决定。
 
+## Skill 创作准则
+
+- Portable Core 默认必须自包含且不绑定宿主。不要在核心 `SKILL.md` 中依赖 Codex、Claude Code、OpenClaw 等产品的专属工具名、路径、命令或私有格式；确有必要的差异放入 Host Adapter。
+- `SKILL.md` 中每句话都必须影响正确触发、执行、必要约束或验证。删除后不影响结果的句子就删除；不要复述模型常识、复制参考资料或为尚未出现的需求预留设计。
+- 能用一段简洁本地指令完成的工作，不拆成必须连带安装的多个微型 Skill。只有具备真实独立用途时，才把能力拆成单独 Item。
+
 ## 推荐新 Item
 
 优先使用 GitHub 的 Item recommendation Issue 表单。请提供：
@@ -30,17 +36,18 @@
 1. 从 [Item README 模板](./docs/templates/item-entry/README.md) 创建 Item Entry。
 2. 只选择一个 `work/` 或 `life/` 分类，分类最多两层。
 3. 确保 Item Name 全局唯一，并使用英文小写连字符。
-4. Plugin Item 必须声明目标宿主；不支持的作用域不要虚构安装路径。
-5. Original Item 的完整内容放在 `payload/<item-name>/`；Upstream/Adapted Item 不复制上游内容。
-6. Adapted Item 的修改只使用 Markdown Patch Note，不提交独立 `.patch` 或修改后的上游副本；基准提交使用完整 commit SHA。
-7. 同步更新根 [README 索引](./README.md)。
-8. 运行：
+4. 对 Skill 的每句话执行必要性检查，并确认 Portable Core 不含不必要的宿主绑定或微型 Skill 依赖。
+5. Plugin Item 必须声明目标宿主；不支持的作用域不要虚构安装路径。
+6. Original Item 的完整内容放在 `payload/<item-name>/`；Upstream/Adapted Item 不复制上游内容。
+7. Adapted Item 的修改只使用 Markdown Patch Note，不提交独立 `.patch` 或修改后的上游副本；基准提交使用完整 commit SHA。
+8. 同步更新根 [README 索引](./README.md)。
+9. 运行：
 
    ```text
    python scripts/validate_repo.py
    ```
 
-9. 在 PR 中说明验证结果、上游 commit（如适用）和许可证边界。
+10. 在 PR 中说明验证结果、上游 commit（如适用）和许可证边界。
 
 ## 使用 Agent 提交和推送
 

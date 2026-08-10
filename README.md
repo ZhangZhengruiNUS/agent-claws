@@ -2,7 +2,7 @@
 
 > Portable claws for every agent.
 
-Agent Claws 是我长期维护的个人 Agent 能力收藏：包括日常使用的 Skills、Plugins、针对上游的 Markdown Patch Notes，以及少量跨宿主适配说明。它优先采用 Agent 原生、跨产品可理解的结构，面向 Claude Code、Codex 及其他支持 Agent Skills 或能够读取仓库说明的 Agent。
+Agent Claws 是我长期维护的个人 Agent 能力收藏：包括日常使用的 Skills、Plugins、针对上游的 Markdown Patch Notes，以及少量跨宿主适配说明。它优先采用 Agent 原生、跨产品可理解的结构，面向 Codex、Claude Code、OpenClaw 及其他支持 Agent Skills 或能够读取仓库说明的 Agent。
 
 `claws` 借用了“龙虾 Agent”的趣味联想，也表示 Agent 用来完成工作的可装备能力。Agent Claws 是独立的跨 Agent 项目，不隶属于 OpenClaw，也不限定于某个 Agent 产品。
 
@@ -11,6 +11,8 @@ Agent Claws 是我长期维护的个人 Agent 能力收藏：包括日常使用�
 - **属于自己的才是最好的**：每个人的工作方式、风险偏好和使用习惯都不同。比起复制一份越来越大的公共清单，我更鼓励你参考本仓库的结构，建设自己的 Agent 能力仓库。
 - **上游优先**：未修改的开源内容只记录来源，由安装 Agent 获取当前上游版本，避免仓库保存过时副本。
 - **修改即说明**：对上游的个性化修改用 Markdown Patch Note 表达理念、修改点和验证方法，由 Agent 针对当前版本实施。
+- **可移植优先**：Skill 的核心正文不依赖某个宿主的工具名、路径、专属命令或私有格式。宿主差异只在确有必要时放入薄适配层。
+- **每句话都必须有用**：写入 `SKILL.md` 前先问：删除这句话后，触发、执行或验证是否仍能正确完成？如果答案是“能”，就删除。不要解释模型已经知道的常识，也不要为假设中的未来需求设计结构。
 - **Agent 原生**：不要求预先安装专用 installer 或 CLI。把仓库地址和 Item Name 告诉当前 Agent，即可让它读取协议并完成安装。
 - **干净安装**：最终目标目录只保留 Skill/Plugin 运行必需内容，不复制 Item README、Patch Note、Host Adapter、安装回执或仓库副本。
 

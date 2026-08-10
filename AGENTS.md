@@ -87,6 +87,9 @@ Offer only when requested or when Standard finds complex risk. The current Agent
 
 When adding or editing an Item:
 
+- Keep every Skill self-contained and host-neutral by default. Do not make its core workflow depend on another named Skill when a concise local instruction is sufficient. Keep host-specific paths, commands, metadata, and tool policy out of portable `SKILL.md` content.
+- Apply a deletion test to every sentence in `SKILL.md`: if removing it does not change correct triggering, execution, a necessary guardrail, or verification, remove it. Do not restate general model knowledge, duplicate references, or design for hypothetical future needs.
+
 1. Use the Item Entry template under `docs/templates/item-entry/README.md`.
 2. Place it under one `work/` or `life/` category, with no more than two category levels.
 3. Keep its Item Name globally unique. Do not add tags or duplicate entries.
