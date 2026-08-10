@@ -20,6 +20,18 @@ class RepositoryValidatorTests(unittest.TestCase):
             self.fixture_root,
             ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc"),
         )
+        for item_root in ("work", "life"):
+            shutil.rmtree(self.fixture_root / item_root, ignore_errors=True)
+        readme = self.fixture_root / "README.md"
+        text = readme.read_text(encoding="utf-8")
+        index_start = text.index("## 收藏索引")
+        next_section = text.index("\n## ", index_start + 1)
+        readme.write_text(
+            text[:index_start]
+            + "## 收藏索引\n\n当前测试夹具不包含正式 Item。\n"
+            + text[next_section:],
+            encoding="utf-8",
+        )
 
     def tearDown(self) -> None:
         self.temporary_directory.cleanup()
