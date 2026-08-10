@@ -92,7 +92,7 @@ agent-claws/
 
 #### Planning
 
-- [Decision Forge](./work/planning/decision-forge/)
+- [Grill to Docs](./work/planning/grill-to-docs/)
 
 ## 安全与权限
 

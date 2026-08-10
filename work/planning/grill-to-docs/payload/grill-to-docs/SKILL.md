@@ -1,9 +1,9 @@
 ---
-name: decision-forge
+name: grill-to-docs
 description: Stress-test a plan, design, or requirements set through a one-question-at-a-time interview while recording confirmed domain terms and durable decisions in project docs. Use when the user asks to grill, challenge, clarify, or sharpen an idea and wants the resulting understanding preserved.
 ---
 
-# Decision Forge
+# Grill to Docs
 
 Do not implement the resulting plan until the user confirms shared understanding. Use the user's language for questions and the repository's established language for documents.
 
