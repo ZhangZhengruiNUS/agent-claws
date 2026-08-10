@@ -1,0 +1,67 @@
+name: Recommend a Skill or Plugin
+description: 推荐一个值得维护者了解和验证的 Skill/Plugin
+title: "[Recommendation] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢推荐。Agent Claws 是个人工具仓，提交推荐不代表一定收录；维护者会在了解或验证后决定。也欢迎参考本仓库结构建立你自己的 Agent tool repository。
+  - type: dropdown
+    id: item-type
+    attributes:
+      label: 类型
+      options:
+        - Skill
+        - Plugin
+    validations:
+      required: true
+  - type: input
+    id: upstream
+    attributes:
+      label: 上游地址
+      placeholder: https://github.com/owner/repository
+    validations:
+      required: true
+  - type: input
+    id: upstream-path
+    attributes:
+      label: 上游内容路径
+      description: 请尽量指向具体 Skill/Plugin 目录，而不只是仓库根目录。
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: 许可证
+      placeholder: MIT / Apache-2.0 / 未确认
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 推荐理由与使用场景
+      description: 请说明你是否亲自使用过，以及它解决了什么问题。
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: 建议分类
+      placeholder: work/research
+  - type: input
+    id: item-name
+    attributes:
+      label: 建议 Item Name
+      placeholder: lowercase-hyphen-name
+  - type: textarea
+    id: adaptation
+    attributes:
+      label: 可选修改或宿主差异
+      description: 如需 Patch Note 或 Host Adapter，请说明理念和实际差异。
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: 确认
+      options:
+        - label: 我确认这些信息可以公开提交，并理解最终收录权由维护者保留。
+          required: true

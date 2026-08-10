@@ -1,0 +1,47 @@
+# Contributing to Agent Claws
+
+欢迎推荐和改进，但请先理解项目边界：Agent Claws 是维护者的个人工具仓，不追求收录数量。提交候选 Item 不代表一定合入；维护者会在了解或验证后决定是否将它纳入自己的长期收藏。
+
+更鼓励你参考本仓库的结构建立自己的 Agent tool repository。每个人都有不同的工作方式、风险偏好和个性化习惯；对于开源 Skill/Plugin，可以用 Markdown Patch Note 表达自己的加工理念和修改方法，而不必维护完整 fork。
+
+## 可以贡献什么
+
+- 通过 Issue 推荐 Skill 或 Plugin；
+- 提交一个符合统一 Item Entry 结构的候选 Item；
+- 修复失效链接、上游路径或许可证信息；
+- 改进 Patch Note、Host Adapter 或跨宿主说明；
+- 修复仓库协议、模板、校验脚本或文档问题。
+
+“我的评论”只代表维护者本人的使用体验。你可以提出建议，但最终是否采用以及如何表述由维护者决定。
+
+## 推荐新 Item
+
+优先使用 GitHub 的 Item recommendation Issue 表单。请提供：
+
+- Skill/Plugin 名称和上游地址；
+- 上游内容的准确路径；
+- 许可证；
+- 推荐理由和你亲自使用过的场景；
+- 建议的唯一 Item Name 与用途分类；
+- 是否需要 Patch Note 或 Host Adapter。
+
+## 提交 Pull Request
+
+1. 从 [Item README 模板](./docs/templates/item-entry/README.md) 创建 Item Entry。
+2. 只选择一个 `work/` 或 `life/` 分类，分类最多两层。
+3. 确保 Item Name 全局唯一，并使用英文小写连字符。
+4. Plugin Item 必须声明目标宿主；不支持的作用域不要虚构安装路径。
+5. Original Item 的完整内容放在 `payload/<item-name>/`；Upstream/Adapted Item 不复制上游内容。
+6. Adapted Item 的修改只使用 Markdown Patch Note，不提交独立 `.patch` 或修改后的上游副本；基准提交使用完整 commit SHA。
+7. 同步更新根 [README 索引](./README.md)。
+8. 运行：
+
+   ```text
+   python scripts/validate_repo.py
+   ```
+
+9. 在 PR 中说明验证结果、上游 commit（如适用）和许可证边界。
+
+## 许可
+
+提交贡献表示你确认有权提交相关内容，并同意按本仓库适用的 MIT License 授权你的贡献。被引用的第三方内容继续遵循其上游许可证；请勿把无权再分发的上游完整内容复制进本仓库。
