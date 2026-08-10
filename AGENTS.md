@@ -100,3 +100,23 @@ When adding or editing an Item:
 11. Run `python scripts/validate_repo.py` and fix all failures before considering the change complete.
 
 The repository is a personal collection. Community recommendations are welcome, but the maintainer retains final inclusion decisions. Encourage contributors to reuse the structure for their own Agent repository when their preferences differ.
+
+## Submit repository changes
+
+Use this lightweight Git workflow when the user asks to add or update an Item and publish the result:
+
+1. Inspect the current branch, worktree, remotes, and remote default branch before changing files. Preserve unrelated local changes and never discard or overwrite them.
+2. Fetch the remote when available. Start new Item work from the current `origin/main` on a short-lived `item/<item-name>` branch. Use `fix/<short-name>` or `docs/<short-name>` for non-Item fixes or documentation. If the intended branch already exists or the worktree is not safe to switch, stop and explain rather than improvising destructive cleanup.
+3. Complete the Item, root index, provenance, license, and optional Patch/Adapter updates as one coherent change.
+4. Run both required checks and fix every failure:
+
+   ```text
+   python scripts/validate_repo.py
+   python -m unittest discover -s tests -v
+   ```
+
+5. Review the final diff for unintended files, secrets, generated caches, upstream copies, and missing license boundaries.
+6. Use a concise commit such as `feat(item): add <item-name>`, `fix(item): update <item-name>`, or `docs: <summary>`.
+7. Push the short-lived branch with upstream tracking and open a Pull Request to `main`. Include the source, resolved upstream commit when applicable, license, Patch/Adapter decisions, and validation results.
+8. Do not force-push, merge the Pull Request, delete branches, or push directly to `main` unless the maintainer explicitly requests that action. External contributors may use differently named branches in their own forks, but the same content and validation rules apply.
+9. If authentication, branch protection, remote divergence, or PR creation blocks publication, keep the local commit intact and report the exact remaining step. Never store GitHub credentials in this repository.

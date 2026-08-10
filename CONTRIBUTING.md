@@ -42,6 +42,29 @@
 
 9. 在 PR 中说明验证结果、上游 commit（如适用）和许可证边界。
 
+## 使用 Agent 提交和推送
+
+本仓库把维护规则提交在版本控制中，因此可以在任意机器上由 Claude Code、Codex 或其他能读取项目指令的 Agent 继续维护，不依赖某台机器的私有记忆或专用 Skill。
+
+默认采用以下轻量流程：
+
+1. 开始前检查当前分支、未提交修改、远程地址和远程默认分支；保留并避开无关修改。
+2. 获取远程最新状态，从当前 `origin/main` 创建短期分支：新增 Item 使用 `item/<item-name>`，修复使用 `fix/<short-name>`，纯文档使用 `docs/<short-name>`。
+3. 按本页和根 `AGENTS.md` 完成内容、索引、来源与许可证记录。
+4. 运行：
+
+   ```text
+   python scripts/validate_repo.py
+   python -m unittest discover -s tests -v
+   ```
+
+5. 检查最终差异后提交。推荐提交信息为 `feat(item): add <item-name>`、`fix(item): update <item-name>` 或 `docs: <summary>`。
+6. 推送短期分支并创建指向 `main` 的 Pull Request，在说明中写明来源、实际上游 commit、许可证、Patch／Adapter 决定和验证结果。
+
+默认不直接推送 `main`，也不 force-push、自动合并 PR 或删除分支；只有维护者明确要求时才执行这些动作。外部贡献者可以在自己的 fork 中使用其他分支名，但内容与验证要求相同。
+
+GitHub 登录、SSH key、token 和签名配置属于机器环境，不进入仓库。遇到认证、分支保护、远程分叉或 PR 创建失败时，应保留本地提交并准确报告剩余步骤，不得通过覆盖远程历史解决。
+
 ## 许可
 
 提交贡献表示你确认有权提交相关内容，并同意按本仓库适用的 MIT License 授权你的贡献。被引用的第三方内容继续遵循其上游许可证；请勿把无权再分发的上游完整内容复制进本仓库。

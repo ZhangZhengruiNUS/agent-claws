@@ -160,6 +160,15 @@
 - Pull Request 必须遵守统一 Item Entry、README 模板和根索引同步规则。
 - Maintainer Comment 的最终内容与表述权始终由维护者保留。
 
+### 跨机器维护与 Git 提交
+
+- 仓库必须自带完整的人类贡献指南和 Agent 维护／提交协议，使新机器上的 Claude Code、Codex 或其他兼容 Agent 能仅依靠仓库内容继续维护，不依赖某台机器的私有记忆或专用 Skill。
+- Agent 开始提交工作前必须检查当前分支、工作区、远程地址和远程默认分支，并保留所有无关本地修改。
+- 新增 Item 默认从当前 `origin/main` 创建 `item/<item-name>` 短期分支；非 Item 修复和文档分别使用 `fix/<short-name>`、`docs/<short-name>`。外部 fork 不强制分支名，但必须遵守相同内容规则。
+- 发布前必须运行仓库结构验证器和单元测试，检查最终差异，并使用简洁、可读的提交信息。
+- 默认推送短期分支并创建指向 `main` 的 Pull Request；除非维护者明确要求，不直接推送 `main`、force-push、自动合并 PR 或删除分支。
+- GitHub 凭据、SSH key、token 和签名配置属于机器环境，不得写入仓库。发布被认证、分支保护、远程分叉或 PR 创建阻塞时，保留本地提交并报告确切剩余步骤。
+
 ### 许可证
 
 - 根仓库使用 MIT License，覆盖维护者原创的 README、Patch Note、Host Adapter、Original Item，以及未声明其他许可证的社区贡献。
