@@ -88,7 +88,11 @@ agent-claws/
 
 ## 收藏索引
 
-当前尚未加入正式 Item。`work/` 和 `life/` 会在第一个真实收藏项加入时创建，不维护空分类目录。
+### Work
+
+#### Planning
+
+- [Grill to Docs](./work/planning/grill-to-docs/)
 
 ## 安全与权限
 
